@@ -246,10 +246,17 @@ The architecture must be able to take these modules without rebuilding the core.
 - Inbox types: `calendar.upcoming` (e.g. 1 hour before), `reminder.due`.
 - Custom reminders with `due_at` and recurrence (RRULE).
 
-### 7.3 Routines
-- Habits with a schedule (daily, specific weekdays, x times per week), e.g. piano practice or workouts.
-- Inbox type `routine.checkin`: check off or skip.
-- Stats: streaks and weekly completion rate.
+### 7.3 Habits (built early, on the user's request)
+Ported from the user's "Três hábitos" iPhone widget. Logic in `lib/modules/habits/`, page `app/(app)/habits/`, tables `habit_slots`, `habit_counts`, `habit_undo`.
+- Exactly **3 habits**, no more. Names come from a fixed list: Creatine, Read, Exercise, Water, Eat, Meditate. No typing; tap the name (or ‹ ›) to cycle through the list, skipping names the other two slots use.
+- Tap a habit to add 1 (max 99 a day). It keeps counting past the goal.
+- Each habit has a goal (1–20) and its own period: **daily** (resets at midnight) or **weekly** (Monday through today, resets on Monday). Day boundaries in `Europe/Berlin`.
+- Done = count ≥ goal, shown with a check icon. Undo reverts the last tap (the last 20 taps are kept).
+- Counts are stored per habit name, not per slot, so swapping a habit away and back keeps its counts. Counts older than 130 days are pruned.
+- Defaults: Creatine 1×/day, Exercise 3×/week, Water 8×/day.
+- History: the last 4 weeks as dots. Daily habit: dot strength = count/goal. Weekly habit: filled if tapped that day at all.
+- Look: the app's own light/dark theme, with a blue accent (`--habit`) for bars, outlines and dots.
+- Later, optionally: an Inbox type `habit.checkin`, only if the user asks for it.
 
 ### 7.4 AI assistant
 - Chat page that queries data through the modules' `assistantTools`, e.g. "How much did I spend on food this month?" or "What's on tomorrow?".
@@ -272,7 +279,7 @@ The architecture must be able to take these modules without rebuilding the core.
 ## 9. UI guidelines
 
 - Mobile-first, large tap targets (min. 44 px), thumb-friendly: important actions at the bottom.
-- Bottom navigation: **Inbox**, **Finance**, **Savings**, **Settings**. Later modules are added here.
+- Bottom navigation: **Inbox**, **Finance**, **Savings**, **Habits**, **Settings**. Later modules are added here.
 - Light and dark mode following the system setting.
 - Friendly empty states with a next step, e.g. "No transactions yet. Set up the Shortcut →".
 - Numbers large and clear. Amounts always in German format (12,50 €).
@@ -294,6 +301,8 @@ Work through these steps in order. Each step ends with green tests and a short s
 9. **Imports** (HVB CSV, Trade Republic PDF) once sample files are available.
 10. Then: modules from section 7, each only after checking with the user.
 
+Done out of order on the user's request: the **Habits** module (7.3), with the first migration and the GitHub Action `db-migrate.yml` that applies migrations (needs the secret `SUPABASE_DB_URL`).
+
 ---
 
 ## 11. Commands
@@ -308,6 +317,8 @@ supabase start      # local DB
 supabase db reset   # re-apply migrations + seeds
 supabase gen types typescript --local > lib/db/types.ts
 ```
+
+In the cloud sessions there is no Docker: `lib/db/types.ts` is written by hand to match the migrations until the project is linked. Migrations reach the hosted database through the GitHub Action, not by hand.
 
 ---
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Inbox, PiggyBank, Settings, Wallet, type LucideIcon } from "lucide-react";
+import { CircleCheckBig, Inbox, PiggyBank, Settings, Wallet, type LucideIcon } from "lucide-react";
 import { NAV_ITEMS, isNavItemActive, type NavIcon } from "@/lib/core/navigation";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,7 @@ const ICONS: Record<NavIcon, LucideIcon> = {
   inbox: Inbox,
   finance: Wallet,
   savings: PiggyBank,
+  habits: CircleCheckBig,
   settings: Settings,
 };
 

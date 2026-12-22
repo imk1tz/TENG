@@ -20,3 +20,8 @@ test("the web app manifest is served", async ({ request }) => {
   expect(manifest.display).toBe("standalone");
   expect(manifest.start_url).toBe("/inbox");
 });
+
+test("the habits tab is protected like the rest of the app", async ({ page }) => {
+  await page.goto("/habits");
+  await expect(page).toHaveURL(/\/login\?next=%2Fhabits$/);
+});

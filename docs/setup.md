@@ -50,9 +50,22 @@ type the code instead. The link still works for logging in on Safari or a comput
 Safari → open the app → Share → **Add to Home Screen**. Log in once inside the
 home-screen app (with the code). Push notifications (step 8) only work from there.
 
-## Later: database migrations
+## 6. Create the database tables (once, then automatic)
 
-From step 3 on, tables live in `supabase/migrations/`. A GitHub Action will apply them
-on every push to `main`. You add two GitHub secrets once (Repo → Settings → Secrets
-and variables → Actions): `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD`.
-Details follow with step 3.
+The app's tables live in `supabase/migrations/`. A GitHub Action applies them to your
+Supabase database whenever a new one lands on `main`. It needs one secret.
+
+1. **Get a database password.** Supabase → **Project Settings → Database** →
+   **Reset database password** → generate one and copy it. (Vercel created the
+   project, so you never saw the original.)
+2. **Get the connection string.** Supabase → **Connect** (top of the page) →
+   **Connection string** → choose **Session pooler** → copy the URI. It looks like
+   `postgresql://postgres.abcdefgh:[YOUR-PASSWORD]@aws-0-eu-central-1.pooler.supabase.com:5432/postgres`.
+   Replace `[YOUR-PASSWORD]` with the password from step 1.
+   Use the Session pooler: the direct connection doesn't work from GitHub.
+3. **Save it on GitHub.** Repo → **Settings → Secrets and variables → Actions →
+   New repository secret**. Name: `SUPABASE_DB_URL`, value: the full URI.
+4. **Run it.** Repo → **Actions → Apply database migrations → Run workflow**.
+   A green check means the tables exist. From now on it runs by itself.
+
+Never paste the password or connection string into a chat or a file in the repo.

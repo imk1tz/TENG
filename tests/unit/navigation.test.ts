@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { NAV_ITEMS, isNavItemActive } from "@/lib/core/navigation";
 
 describe("navigation", () => {
-  it("has the four phase-1 tabs in order", () => {
-    expect(NAV_ITEMS.map((i) => i.label)).toEqual(["Inbox", "Finance", "Savings", "Settings"]);
+  it("has the five tabs in order", () => {
+    expect(NAV_ITEMS.map((i) => i.label)).toEqual(["Inbox", "Finance", "Savings", "Habits", "Settings"]);
   });
 
   it("marks exact and nested paths active", () => {

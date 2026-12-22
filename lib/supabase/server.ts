@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { io } from "next/cache";
 import { cookies } from "next/headers";
+import type { Database } from "@/lib/db/types";
 import { getPublicEnv } from "@/lib/env";
 
 /**
@@ -16,7 +17,8 @@ export async function createClient() {
   // io() keeps that work out of prerendering so it runs per request.
   await io();
 
-  return createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+  return createServerClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    global: { fetch: unmemoizedFetch },
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -32,3 +34,11 @@ export async function createClient() {
     },
   });
 }
+
+/**
+ * Next.js memoizes identical GET fetches during a server render, so reading a
+ * table again after writing to it would return the old answer. A signal of
+ * our own opts database requests out of that memoization.
+ */
+const unmemoizedFetch: typeof fetch = (input, init) =>
+  fetch(input, { ...init, signal: init?.signal ?? new AbortController().signal });
