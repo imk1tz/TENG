@@ -27,4 +27,13 @@ describe("getPublicEnv", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "key");
     expect(hasPublicEnv()).toBe(true);
   });
+
+  it.each(["https://abc.supabase.co/rest/v1/", "https://abc.supabase.co/", "https://abc.supabase.co/auth/v1"])(
+    "cuts %s back to the project URL",
+    (url) => {
+      vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", url);
+      vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "key");
+      expect(getPublicEnv().NEXT_PUBLIC_SUPABASE_URL).toBe("https://abc.supabase.co");
+    },
+  );
 });

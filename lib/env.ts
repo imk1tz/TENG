@@ -1,7 +1,9 @@
 import { z } from "zod";
 
 const publicEnvSchema = z.object({
-  NEXT_PUBLIC_SUPABASE_URL: z.url(),
+  // Only the project's origin counts: a pasted API URL such as
+  // https://abc.supabase.co/rest/v1/ is cut back to https://abc.supabase.co
+  NEXT_PUBLIC_SUPABASE_URL: z.url().transform((value) => new URL(value).origin),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1),
 });
 
