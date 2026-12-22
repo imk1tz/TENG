@@ -23,3 +23,11 @@ export function getPublicEnv(): PublicEnv {
   }
   return parsed.data;
 }
+
+/** True when the public Supabase settings are present and valid. */
+export function hasPublicEnv(): boolean {
+  return publicEnvSchema.safeParse({
+    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  }).success;
+}

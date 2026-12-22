@@ -11,11 +11,12 @@ import { getPublicEnv } from "@/lib/env";
  * Create a new client per request; never share it between requests.
  */
 export async function createClient() {
-  const env = getPublicEnv();
   const cookieStore = await cookies();
   // Supabase compares token expiry with the current time. With Cache Components,
   // io() keeps that work out of prerendering so it runs per request.
   await io();
+  // Read the keys only at request time, so the app builds before Supabase is connected.
+  const env = getPublicEnv();
 
   return createServerClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
     global: { fetch: unmemoizedFetch },
