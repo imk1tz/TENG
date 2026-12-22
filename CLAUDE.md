@@ -13,7 +13,7 @@ A personal **life assistant** as a web app (PWA) for one person. It brings every
 
 **Core idea:** There is one central **Inbox**. Every module puts things there that need a decision: confirm a transaction, reply to an email, check off a routine. An item stays visible until it is resolved. This must be modular from day one, even while only one module exists.
 
-**User:** exactly one person (single-user), German-speaking, mainly uses an iPhone. Multi-user support is not a goal. All data is still protected by `user_id` and Row Level Security.
+**User:** exactly one person (single-user), lives in Germany, mainly uses an iPhone. The UI is in English. Multi-user support is not a goal. All data is still protected by `user_id` and Row Level Security.
 
 ---
 
@@ -36,8 +36,8 @@ No other major dependencies without asking first.
 
 ## 3. Conventions
 
-- **Code, file names, DB columns:** English. **UI text:** German (informal "du", short, friendly).
-- **Money:** always integers in **cents** (`amount_cents`), currency `EUR`. Never calculate with floats. Display with `Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' })`.
+- **Code, file names, DB columns, UI text:** English. UI text is short and friendly.
+- **Money:** always integers in **cents** (`amount_cents`), currency `EUR`. Never calculate with floats. Display with `Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' })` (e.g. "12,50 €"), even though the UI text is English.
 - **Time:** stored as `timestamptz` (UTC). Display and month boundaries always in `Europe/Berlin`. A "month" is the calendar month in Berlin time.
 - **Expenses** are negative amounts, **income** is positive.
 - Server logic lives in `lib/`. No business logic in React components.
@@ -75,7 +75,7 @@ Each module registers itself in `lib/core/modules.ts` and provides:
 ```ts
 interface AssistantModule {
   id: 'finance' | 'mail' | 'calendar' | 'routines';
-  name: string;                          // display name (German)
+  name: string;                          // display name
   inboxItemTypes: InboxItemTypeDef[];    // which Inbox cards it creates + how they render/resolve
   cronJobs?: CronJobDef[];               // scheduled tasks
   ingestSources?: IngestSourceDef[];     // inputs via /api/ingest/[source]
@@ -96,7 +96,7 @@ Table `inbox_items`:
 | module | text | e.g. `finance` |
 | type | text | e.g. `transaction.review` |
 | ref_id | uuid | reference to the module's object (e.g. a transaction) |
-| title | text | e.g. "12,50 € bei REWE" |
+| title | text | e.g. "12,50 € at REWE" |
 | status | text | `open`, `done`, `dismissed`, `snoozed` |
 | priority | int | 0 normal, 1 important |
 | due_at | timestamptz null | for reminders |
@@ -105,7 +105,7 @@ Table `inbox_items`:
 
 Rules:
 - An item stays `open` until the user actively resolves it. It never disappears on its own.
-- The Inbox is the home screen. At the top is a counter, e.g. "5 Dinge warten auf dich".
+- The Inbox is the home screen. At the top is a counter, e.g. "5 things are waiting for you".
 - Sort order: priority, then `due_at`, then `created_at`.
 - The app icon badge / push notification shows the number of open items.
 
@@ -120,7 +120,7 @@ Fields: `id, user_id, name, kind ('card'|'checking'|'savings'|'brokerage'), crea
 
 **`categories`:** expense categories with a monthly budget.
 Fields: `id, user_id, name, icon, monthly_budget_cents, sort_order, is_savings bool, archived bool`.
-Seed categories (German names in the UI): Wohnen, Essen & Trinken, Auto & Mobilität, Freizeit, Abos, Kleidung, Gesundheit & Pflege, Geschenke, Sparen (`is_savings = true`), Sonstiges. Budgets start at 0; the user sets them in Settings.
+Seed categories: Housing, Food & Drinks, Car & Transport, Leisure, Subscriptions, Clothing, Health & Care, Gifts, Savings (`is_savings = true`), Other. Budgets start at 0; the user sets them in Settings.
 
 **`transactions`:**
 | Column | Type | Meaning |
@@ -177,7 +177,7 @@ Order in `lib/modules/finance/classify.ts`:
 
 1. **Learned rule, exact:** `merchant_normalized` matches an `exact` rule → suggestion with confidence 0.95.
 2. **Learned rule, contains:** a matching `contains` rule → 0.8.
-3. **Built-in keyword list** (`classify.keywords.ts`), e.g. REWE, EDEKA, ALDI, LIDL → Essen & Trinken; ARAL, SHELL, DB, BVG → Auto & Mobilität; NETFLIX, SPOTIFY → Abos → 0.6.
+3. **Built-in keyword list** (`classify.keywords.ts`), e.g. REWE, EDEKA, ALDI, LIDL → Food & Drinks; ARAL, SHELL, DB, BVG → Car & Transport; NETFLIX, SPOTIFY → Subscriptions → 0.6.
 4. **Later:** AI fallback via `lib/ai` (define the interface now, don't implement it).
 5. Otherwise: no suggestion.
 
@@ -188,9 +188,9 @@ Order in `lib/modules/finance/classify.ts`:
 ### 5.4 Inbox card "Review transaction"
 
 - Shows amount, merchant, date and the suggested category as a preselected chip.
-- Tapping **Bestätigen** accepts the suggestion. Tapping another category chip selects it and confirms.
+- Tapping **Confirm** accepts the suggestion. Tapping another category chip selects it and confirms.
 - Optional: add a note, split the transaction across two categories, mark as "not an expense" (e.g. an internal transfer).
-- After confirming: `status = confirmed`, Inbox item `done`, short feedback such as "Essen & Trinken: noch 112 € von 300 €".
+- After confirming: `status = confirmed`, Inbox item `done`, short feedback such as "Food & Drinks: 112 € left of 300 €".
 - Multiple open transactions can be swiped through one after another (card stack).
 
 ### 5.5 Budgets
@@ -198,7 +198,7 @@ Order in `lib/modules/finance/classify.ts`:
 - Only **confirmed** expenses count toward the budget.
 - Overview per category: spent / budget / remaining in the current month, as bars. Warning color from 80%, red from 100%.
 - Push notice when a category hits 80% and 100% (once each per month).
-- Monthly review on the 1st as an Inbox item: "Im Dezember hast du X € ausgegeben, Y € unter Budget."
+- Monthly review on the 1st as an Inbox item: "In December you spent X €, Y € under budget."
 
 ### 5.6 Savings tracker (university goal)
 
@@ -208,7 +208,7 @@ Same behavior as the existing prototype, but with a real database:
 - **Split of each payment:** first fill the emergency fund up to its target, then split the rest by `etf_share` between the **university-start pot (Tagesgeld / savings account)** and the **ETF savings plan**.
 - **ETF projection:** monthly `value = value * (1 + expected_return / 12) + contribution`. Always label it in the UI as an **assumption, not a guarantee**.
 - Display: progress ring (saved / goal), remaining, status vs. plan (+/− against cumulative plan), projected end value, the three pots as bars, plan-vs-actual chart, monthly list with input field.
-- **Input:** manual per month. Additionally suggest the sum of confirmed transactions in the "Sparen" category for that month (`source = 'derived'`); the user confirms.
+- **Input:** manual per month. Additionally suggest the sum of confirmed transactions in the "Savings" category for that month (`source = 'derived'`); the user confirms.
 - From month 18, show a hint in the UI: gradually move ETF holdings into the savings account so the university start doesn't depend on a market crash.
 
 ### 5.7 Imports (Phase 1b, only once sample files exist)
@@ -217,7 +217,7 @@ Same behavior as the existing prototype, but with a real database:
 - Parsers in `lib/modules/finance/importers/`, each with an anonymized sample file in `tests/fixtures/` and tests.
 - **The exact formats are still unknown. Do not guess:** build a parser only once a sample file is in the repo.
 - Imported transactions go through the same pipeline (dedup → pending → classify → Inbox). Detect duplicates with Shortcut transactions: same amount to the cent, date ±2 days, similar merchant. Merge them instead of creating a second entry.
-- Upload page: choose file → preview ("23 neue Buchungen, 4 Duplikate") → import.
+- Upload page: choose file → preview ("23 new transactions, 4 duplicates") → import.
 
 ---
 
@@ -272,10 +272,10 @@ The architecture must be able to take these modules without rebuilding the core.
 ## 9. UI guidelines
 
 - Mobile-first, large tap targets (min. 44 px), thumb-friendly: important actions at the bottom.
-- Bottom navigation: **Inbox**, **Finanzen**, **Sparziel**, **Einstellungen**. Later modules are added here.
+- Bottom navigation: **Inbox**, **Finance**, **Savings**, **Settings**. Later modules are added here.
 - Light and dark mode following the system setting.
-- Friendly empty states with a next step, e.g. "Noch keine Buchungen. Richte den Kurzbefehl ein →".
-- Numbers large and clear. Amounts always in German format.
+- Friendly empty states with a next step, e.g. "No transactions yet. Set up the Shortcut →".
+- Numbers large and clear. Amounts always in German format (12,50 €).
 
 ---
 

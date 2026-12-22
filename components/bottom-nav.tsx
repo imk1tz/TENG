@@ -18,7 +18,7 @@ export function BottomNav() {
 
   return (
     <nav
-      aria-label="Hauptnavigation"
+      aria-label="Main navigation"
       className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/90 backdrop-blur pb-safe"
     >
       <ul className="mx-auto flex max-w-lg">

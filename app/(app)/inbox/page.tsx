@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: "Inbox" };
 export default function InboxPage() {
   return (
     <>
-      <PageHeader title="Inbox" subtitle="Nichts wartet auf dich." />
-      <EmptyState icon={<Inbox />} title="Alles erledigt 🎉">
-        Hier landet alles, was eine Entscheidung von dir braucht.
+      <PageHeader title="Inbox" subtitle="Nothing is waiting for you." />
+      <EmptyState icon={<Inbox />} title="All done">
+        Everything that needs a decision from you lands here.
       </EmptyState>
     </>
   );

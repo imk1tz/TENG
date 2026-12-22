@@ -6,15 +6,15 @@ export type NavIcon = "inbox" | "finance" | "savings" | "settings";
 
 export interface NavItem {
   href: string;
-  label: string; // German UI text
+  label: string;
   icon: NavIcon;
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/inbox", label: "Inbox", icon: "inbox" },
-  { href: "/finance", label: "Finanzen", icon: "finance" },
-  { href: "/savings", label: "Sparziel", icon: "savings" },
-  { href: "/settings", label: "Einstellungen", icon: "settings" },
+  { href: "/finance", label: "Finance", icon: "finance" },
+  { href: "/savings", label: "Savings", icon: "savings" },
+  { href: "/settings", label: "Settings", icon: "settings" },
 ];
 
 export function isNavItemActive(pathname: string, href: string): boolean {

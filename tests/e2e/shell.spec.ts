@@ -3,9 +3,9 @@ import { expect, test } from "@playwright/test";
 test("signed-out visitors are sent to the login page", async ({ page }) => {
   await page.goto("/finance");
   await expect(page).toHaveURL(/\/login\?next=%2Ffinance$/);
-  await expect(page.getByRole("heading", { name: /Hallo/ })).toBeVisible();
-  await expect(page.getByLabel("E-Mail")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Login-Link senden" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Hi there/ })).toBeVisible();
+  await expect(page.getByLabel("Email")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send login link" })).toBeVisible();
 });
 
 test("the root redirects to the login page when signed out", async ({ page }) => {

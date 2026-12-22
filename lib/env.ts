@@ -18,7 +18,7 @@ export function getPublicEnv(): PublicEnv {
   });
   if (!parsed.success) {
     throw new Error(
-      "Supabase ist nicht konfiguriert: NEXT_PUBLIC_SUPABASE_URL und NEXT_PUBLIC_SUPABASE_ANON_KEY fehlen oder sind ungültig (siehe .env.example).",
+      "Supabase is not configured: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are missing or invalid (see .env.example).",
     );
   }
   return parsed.data;

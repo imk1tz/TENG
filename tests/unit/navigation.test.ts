@@ -3,7 +3,7 @@ import { NAV_ITEMS, isNavItemActive } from "@/lib/core/navigation";
 
 describe("navigation", () => {
   it("has the four phase-1 tabs in order", () => {
-    expect(NAV_ITEMS.map((i) => i.label)).toEqual(["Inbox", "Finanzen", "Sparziel", "Einstellungen"]);
+    expect(NAV_ITEMS.map((i) => i.label)).toEqual(["Inbox", "Finance", "Savings", "Settings"]);
   });
 
   it("marks exact and nested paths active", () => {

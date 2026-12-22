@@ -30,9 +30,9 @@ Open the Supabase dashboard (Vercel: Storage → your database → **Open in Sup
 **Authentication → Email Templates → Magic Link**: replace the body with:
 
 ```html
-<h2>Dein Login</h2>
-<p>Dein Code: <strong>{{ .Token }}</strong></p>
-<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/inbox">Hier tippen zum Einloggen</a></p>
+<h2>Your login</h2>
+<p>Your code: <strong>{{ .Token }}</strong></p>
+<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/inbox">Tap here to log in</a></p>
 ```
 
 Why the code: an app added to the iPhone home screen does not share its login with

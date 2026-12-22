@@ -6,15 +6,15 @@ import { LoginForm } from "./login-form";
 export const metadata: Metadata = { title: "Login" };
 
 const ERRORS: Record<string, string> = {
-  link: "Der Link ist ungültig oder abgelaufen. Fordere einfach einen neuen an.",
+  link: "That link is invalid or has expired. Just request a new one.",
 };
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-8 px-6 pt-safe pb-safe">
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Hallo 👋</h1>
-        <p className="text-muted-foreground">Melde dich mit deiner E-Mail an. Du bekommst einen Link und einen Code.</p>
+        <h1 className="text-3xl font-semibold tracking-tight">Hi there</h1>
+        <p className="text-muted-foreground">Log in with your email. You&rsquo;ll get a link and a code.</p>
       </div>
       <Suspense fallback={<LoginFormSkeleton />}>
         <LoginContent searchParams={searchParams} />

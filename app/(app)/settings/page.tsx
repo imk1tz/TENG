@@ -6,15 +6,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { requireUser } from "@/lib/core/auth";
 import { logout } from "./actions";
 
-export const metadata: Metadata = { title: "Einstellungen" };
+export const metadata: Metadata = { title: "Settings" };
 
 export default function SettingsPage() {
   return (
     <>
-      <PageHeader title="Einstellungen" />
+      <PageHeader title="Settings" />
       <Card>
         <CardHeader>
-          <CardTitle>Konto</CardTitle>
+          <CardTitle>Account</CardTitle>
           <CardDescription>
             <Suspense fallback={<span className="inline-block h-4 w-40 animate-pulse rounded bg-muted" />}>
               <AccountEmail />
@@ -24,7 +24,7 @@ export default function SettingsPage() {
         <CardContent>
           <form action={logout}>
             <Button type="submit" variant="outline" size="lg" className="h-12 w-full text-base">
-              Abmelden
+              Log out
             </Button>
           </form>
         </CardContent>
@@ -35,5 +35,5 @@ export default function SettingsPage() {
 
 async function AccountEmail() {
   const user = await requireUser();
-  return <>Angemeldet als {user.email ?? "unbekannt"}</>;
+  return <>Signed in as {user.email ?? "unknown"}</>;
 }

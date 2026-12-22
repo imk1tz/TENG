@@ -33,7 +33,7 @@ export async function requestLogin(_prev: LoginState, formData: FormData): Promi
 
 export async function confirmCode(prev: LoginState, formData: FormData): Promise<LoginState> {
   const email = emailSchema.safeParse(String(formData.get("email") ?? ""));
-  if (!email.success) return { step: "email", error: "Bitte gib deine E-Mail-Adresse nochmal ein." };
+  if (!email.success) return { step: "email", error: "Please enter your email address again." };
 
   const code = otpSchema.safeParse(String(formData.get("code") ?? ""));
   if (!code.success) return { step: "code", email: email.data, error: code.error.issues[0]?.message };

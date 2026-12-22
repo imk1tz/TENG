@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Life Assistant", template: "%s · Life Assistant" },
-  description: "Dein persönlicher Assistent für Finanzen und Alltag.",
+  description: "Your personal assistant for money and everyday life.",
   applicationName: "Life Assistant",
   appleWebApp: { capable: true, title: "Assistant", statusBarStyle: "default" },
   formatDetection: { telephone: false },
@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de">
+    <html lang="en">
       <body className="min-h-dvh">{children}</body>
     </html>
   );

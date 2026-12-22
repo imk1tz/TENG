@@ -16,6 +16,6 @@ describe("getPublicEnv", () => {
   it("throws a clear error when values are missing", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "");
-    expect(() => getPublicEnv()).toThrow(/Supabase ist nicht konfiguriert/);
+    expect(() => getPublicEnv()).toThrow(/Supabase is not configured/);
   });
 });
